@@ -1,0 +1,26 @@
+-- Safety, capacity and a two-party request/reply protocol form one action.
+local run=require('examples.support.run')
+local fibers=require('fibers')
+local Op=require('fibers.op')
+local Channel=require('fibers.channel')
+local Cell=require('fibers.cell')
+local Counter=require('fibers.counter')
+run(function()
+  local unit=Cell.new(true)
+  local safety=Cell.new('clear')
+  local battery=Counter.new(1)
+  local commands,replies=Channel.new(),Channel.new()
+  local worker=commands:get_op():and_then(Op.guard(function(mission)
+    return replies:put_op('completed '..mission)
+  end))
+  local dispatch=Op.each({safety:expect_op('clear'),battery:take_op(1)})
+    :and_then(unit:expect_op(true))
+    :and_then(Op.together({
+      commands:put_op('water survey'):and_then(replies:get_op()),
+      worker,
+    }))
+  local rows=fibers.perform(dispatch)
+  assert(rows[1][1]=='completed water survey')
+  assert(battery:read()==0)
+end)
+print('28 robot dispatch: ok')

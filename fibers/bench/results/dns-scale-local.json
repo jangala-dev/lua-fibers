@@ -1,0 +1,39 @@
+{
+  "tag": "release-hardening-pass1",
+  "interpreter": "texlua",
+  "platform": "Linux",
+  "method": "/usr/bin/time; DNS_STRESS_N with local UDP test server",
+  "results": [
+    {
+      "queries": 50,
+      "wall_seconds": 0.93,
+      "peak_rss_kb": 17408
+    },
+    {
+      "queries": 100,
+      "wall_seconds": 2.2,
+      "peak_rss_kb": 22648
+    },
+    {
+      "queries": 200,
+      "wall_seconds": 6.07,
+      "peak_rss_kb": 32512
+    },
+    {
+      "queries": 300,
+      "wall_seconds": 10.29,
+      "peak_rss_kb": 46080
+    },
+    {
+      "queries": 1000,
+      "wall_seconds": null,
+      "peak_rss_kb": null,
+      "status": "did not complete in 70-second test window"
+    }
+  ],
+  "original_step19_at_300": {
+    "wall_seconds": 9.97,
+    "peak_rss_kb": 46464
+  },
+  "caveat": "Single-run scaling measurements; investigate with profiling and more representative workloads before any performance claim."
+}

@@ -1,0 +1,12 @@
+-- A lexical scope joins its accountable child work before it finishes.
+local run=require('examples.support.run')
+local fibers=require('fibers')
+run(function()
+  local sensor,radio=fibers.scope(function()
+    local a=fibers.spawn(function() return 'sensor calibrated' end)
+    local b=fibers.spawn(function() return 'radio configured' end)
+    return a:await(),b:await()
+  end)
+  assert(sensor=='sensor calibrated' and radio=='radio configured')
+end)
+print('06 scoped tasks: ok')

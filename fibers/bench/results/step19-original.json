@@ -1,0 +1,276 @@
+{
+  "tag": "step19-original",
+  "timestamp_utc": "2026-11-07T11:21:15.863383+00:00",
+  "system": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "python_version": "3.13.5",
+  "lua_launcher": "./tools/run-lua (currently texlua)",
+  "repeats": 3,
+  "interpretation": "Local CPU baseline only; not a portable CI latency threshold",
+  "results": [
+    {
+      "case": "always",
+      "iterations": 500,
+      "samples": [
+        {
+          "operations": 500,
+          "cpu_seconds": 0.011439,
+          "operations_per_cpu_second": 43710.1145205
+        },
+        {
+          "operations": 500,
+          "cpu_seconds": 0.011512,
+          "operations_per_cpu_second": 43432.939541348
+        },
+        {
+          "operations": 500,
+          "cpu_seconds": 0.01305,
+          "operations_per_cpu_second": 38314.176245211
+        }
+      ],
+      "median_operations_per_cpu_second": 43432.939541348
+    },
+    {
+      "case": "always",
+      "iterations": 2000,
+      "samples": [
+        {
+          "operations": 2000,
+          "cpu_seconds": 0.063348,
+          "operations_per_cpu_second": 31571.63604218
+        },
+        {
+          "operations": 2000,
+          "cpu_seconds": 0.050754,
+          "operations_per_cpu_second": 39405.761122276
+        },
+        {
+          "operations": 2000,
+          "cpu_seconds": 0.050339,
+          "operations_per_cpu_second": 39730.626353324
+        }
+      ],
+      "median_operations_per_cpu_second": 39405.761122276
+    },
+    {
+      "case": "buffered",
+      "iterations": 250,
+      "samples": [
+        {
+          "operations": 500,
+          "cpu_seconds": 0.065695,
+          "operations_per_cpu_second": 7610.9292944669
+        },
+        {
+          "operations": 500,
+          "cpu_seconds": 0.073166,
+          "operations_per_cpu_second": 6833.7752507996
+        },
+        {
+          "operations": 500,
+          "cpu_seconds": 0.062429,
+          "operations_per_cpu_second": 8009.0983357094
+        }
+      ],
+      "median_operations_per_cpu_second": 7610.9292944669
+    },
+    {
+      "case": "buffered",
+      "iterations": 1000,
+      "samples": [
+        {
+          "operations": 2000,
+          "cpu_seconds": 0.256765,
+          "operations_per_cpu_second": 7789.2236091368
+        },
+        {
+          "operations": 2000,
+          "cpu_seconds": 0.248375,
+          "operations_per_cpu_second": 8052.3402113739
+        },
+        {
+          "operations": 2000,
+          "cpu_seconds": 0.247039,
+          "operations_per_cpu_second": 8095.8876938459
+        }
+      ],
+      "median_operations_per_cpu_second": 8052.3402113739
+    },
+    {
+      "case": "joint",
+      "iterations": 250,
+      "samples": [
+        {
+          "operations": 250,
+          "cpu_seconds": 0.0356,
+          "operations_per_cpu_second": 7022.4719101124
+        },
+        {
+          "operations": 250,
+          "cpu_seconds": 0.045959,
+          "operations_per_cpu_second": 5439.6309754346
+        },
+        {
+          "operations": 250,
+          "cpu_seconds": 0.038358,
+          "operations_per_cpu_second": 6517.5452317639
+        }
+      ],
+      "median_operations_per_cpu_second": 6517.5452317639
+    },
+    {
+      "case": "joint",
+      "iterations": 1000,
+      "samples": [
+        {
+          "operations": 1000,
+          "cpu_seconds": 0.155601,
+          "operations_per_cpu_second": 6426.6939158489
+        },
+        {
+          "operations": 1000,
+          "cpu_seconds": 0.157332,
+          "operations_per_cpu_second": 6355.9860676785
+        },
+        {
+          "operations": 1000,
+          "cpu_seconds": 0.163118,
+          "operations_per_cpu_second": 6130.53127184
+        }
+      ],
+      "median_operations_per_cpu_second": 6355.9860676785
+    },
+    {
+      "case": "rendezvous",
+      "iterations": 250,
+      "samples": [
+        {
+          "operations": 250,
+          "cpu_seconds": 0.034639,
+          "operations_per_cpu_second": 7217.2984208551
+        },
+        {
+          "operations": 250,
+          "cpu_seconds": 0.035855,
+          "operations_per_cpu_second": 6972.5282387394
+        },
+        {
+          "operations": 250,
+          "cpu_seconds": 0.033115,
+          "operations_per_cpu_second": 7549.448890231
+        }
+      ],
+      "median_operations_per_cpu_second": 7217.2984208551
+    },
+    {
+      "case": "rendezvous",
+      "iterations": 1000,
+      "samples": [
+        {
+          "operations": 1000,
+          "cpu_seconds": 0.123112,
+          "operations_per_cpu_second": 8122.6850347651
+        },
+        {
+          "operations": 1000,
+          "cpu_seconds": 0.128413,
+          "operations_per_cpu_second": 7787.3735525219
+        },
+        {
+          "operations": 1000,
+          "cpu_seconds": 0.133351,
+          "operations_per_cpu_second": 7499.0063816544
+        }
+      ],
+      "median_operations_per_cpu_second": 7787.3735525219
+    },
+    {
+      "case": "mailbox_block",
+      "iterations": 250,
+      "samples": [
+        {
+          "operations": 500,
+          "cpu_seconds": 0.103243,
+          "operations_per_cpu_second": 4842.9433472487
+        },
+        {
+          "operations": 500,
+          "cpu_seconds": 0.119394,
+          "operations_per_cpu_second": 4187.8151330888
+        },
+        {
+          "operations": 500,
+          "cpu_seconds": 0.118857,
+          "operations_per_cpu_second": 4206.7358254036
+        }
+      ],
+      "median_operations_per_cpu_second": 4206.7358254036
+    },
+    {
+      "case": "mailbox_block",
+      "iterations": 1000,
+      "samples": [
+        {
+          "operations": 2000,
+          "cpu_seconds": 0.439861,
+          "operations_per_cpu_second": 4546.8909496409
+        },
+        {
+          "operations": 2000,
+          "cpu_seconds": 0.419652,
+          "operations_per_cpu_second": 4765.8536120405
+        },
+        {
+          "operations": 2000,
+          "cpu_seconds": 0.46896,
+          "operations_per_cpu_second": 4264.7560559536
+        }
+      ],
+      "median_operations_per_cpu_second": 4546.8909496409
+    },
+    {
+      "case": "mailbox_reject",
+      "iterations": 250,
+      "samples": [
+        {
+          "operations": 750,
+          "cpu_seconds": 0.233789,
+          "operations_per_cpu_second": 3208.0209077416
+        },
+        {
+          "operations": 750,
+          "cpu_seconds": 0.193956,
+          "operations_per_cpu_second": 3866.8564004207
+        },
+        {
+          "operations": 750,
+          "cpu_seconds": 0.203157,
+          "operations_per_cpu_second": 3691.7261034569
+        }
+      ],
+      "median_operations_per_cpu_second": 3691.7261034569
+    },
+    {
+      "case": "mailbox_reject",
+      "iterations": 1000,
+      "samples": [
+        {
+          "operations": 3000,
+          "cpu_seconds": 0.858095,
+          "operations_per_cpu_second": 3496.1163973686
+        },
+        {
+          "operations": 3000,
+          "cpu_seconds": 0.814139,
+          "operations_per_cpu_second": 3684.874450186
+        },
+        {
+          "operations": 3000,
+          "cpu_seconds": 0.830681,
+          "operations_per_cpu_second": 3611.4946652205
+        }
+      ],
+      "median_operations_per_cpu_second": 3611.4946652205
+    }
+  ]
+}

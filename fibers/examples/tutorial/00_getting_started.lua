@@ -1,0 +1,15 @@
+-- One worker, one rendezvous and a structured parent Scope.
+local run = require('examples.support.run')
+local fibers = require('fibers')
+local Channel = require('fibers.channel')
+local commands, replies = Channel.new(), Channel.new()
+local result
+run(function()
+  fibers.spawn(function()
+    replies:put('completed ' .. commands:get())
+  end, {label = 'command-worker'})
+  commands:put('refresh configuration')
+  result = replies:get()
+end)
+assert(result == 'completed refresh configuration')
+print('00 getting started:', result)

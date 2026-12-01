@@ -1,0 +1,17 @@
+-- A memory Stream pair has the same public byte contract as a File or Socket.
+-- Complete buffered reads are additionally transactional and rollback-safe.
+local run=require('examples.support.run')
+local fibers=require('fibers')
+local Stream=require('fibers.stream')
+local Op=require('fibers.op')
+run(function(scope)
+  local tx,rx=Stream.memory_pair(scope,{capacity=8,max_capacity=256})
+  assert(type(tx.write_all)=='function' and type(rx.read)=='function')
+  assert(tx:write_all('INDEX_READY\n'))
+  assert(fibers.perform(rx:read_exactly_op(20):or_else(Op.always('pending')))=='pending')
+  assert(fibers.perform(rx:read_line_op())=='INDEX_READY')
+  assert(tx:shutdown('write'))
+  assert(rx:read(12)=='')
+  assert(tx:close(scope) and rx:close(scope))
+end)
+print('18 transactional memory Stream: ok')

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+WORLD=${WORLDS_DIR:-"$ROOT/../worlds"}
+export LUA_PATH="$ROOT/src/?.lua;$ROOT/src/?/init.lua;$WORLD/src/?.lua;$WORLD/src/?/init.lua;;"
+exec texlua "$@"

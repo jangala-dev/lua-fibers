@@ -1,0 +1,13 @@
+local fibers=require('fibers')
+local Op=require('fibers.op')
+local Channel=require('fibers.channel')
+
+fibers.run(function()
+  local ch=Channel.new(2)
+  local rows=fibers.perform(Op.together(ch:put_op('a'),ch:put_op('b')))
+  assert(rows[1][1] and rows[2][1])
+  local x=fibers.perform(ch:get_op())
+  local y=fibers.perform(ch:get_op())
+  assert((x=='a' and y=='b') or (x=='b' and y=='a'))
+end)
+print('PASS work model 5 assertions')

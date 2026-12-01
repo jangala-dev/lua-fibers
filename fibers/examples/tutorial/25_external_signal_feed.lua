@@ -1,0 +1,18 @@
+-- Reformulated: publish an outside observation through an ordinary Pulse.
+-- The old embed.external feed API has not been carried across.
+local run=require('examples.support.run')
+local fibers=require('fibers')
+local Pulse=require('fibers.pulse')
+local Cell=require('fibers.cell')
+run(function()
+  local version=Pulse.new()
+  local door=Cell.new('closed')
+  local waiting=fibers.spawn(function()
+    local changed=version:changed(0)
+    return changed,door:read()
+  end)
+  fibers.perform(door:write_op('open'):and_then(version:signal_op()))
+  local changed,status=waiting:await()
+  assert(changed==1 and status=='open')
+end)
+print('25 published host observation: ok')
